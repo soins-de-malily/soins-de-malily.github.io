@@ -138,7 +138,6 @@ body.menu-open .menu-btn span:nth-child(3){transform:translateY(-8.5px) rotate(-
 /* パソコンでは、メニューの文字を大きめに */
 @media(min-width:760px){
   .sm-inner{min-width:560px;}
-  .sm-eyebrow{font-size:.9rem;margin-bottom:2.4rem;}
   .site-menu a{font-size:32px;padding:1.5rem 0;letter-spacing:.22em;}
   .site-menu a:hover{letter-spacing:.28em;}
 }
@@ -146,7 +145,6 @@ body.menu-open .site-menu{opacity:1;visibility:visible;}
 body.menu-open{overflow:hidden;}
 body.menu-open #fixedCta.antique-dock{display:none;}
 .sm-inner{display:flex;flex-direction:column;gap:0;min-width:min(78vw,340px);}
-.sm-eyebrow{font-family:var(--util);font-size:.68rem;letter-spacing:.42em;color:var(--brass);margin-bottom:1.6rem;}
 .site-menu a{
   font-family:var(--jp);color:var(--parch);text-decoration:none;
   font-size:1rem;letter-spacing:.2em;padding:1.02rem 0;
@@ -956,6 +954,7 @@ html:not(.js) .count[data-to="4.9"]{
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="malily-compact-reviews-v31.css">
 <link rel="stylesheet" href="malily-start-access-v33.css">
+<link rel="stylesheet" href="malily-style-gallery.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
@@ -997,8 +996,8 @@ html:not(.js) .count[data-to="4.9"]{
     <svg class="mg mg8" viewBox="0 0 240 240"><use href="#gdef7"/></svg>
   </div>
   <div class="sm-inner">
-    <p class="sm-eyebrow">MENU</p>
     <a data-target="#first" role="button" tabindex="0">Menu</a>
+    <a href="gallery.html">Gallery</a>
     <a data-target="#staff" role="button" tabindex="0">Staff</a>
     <a data-target="#faq" role="button" tabindex="0">FAQ</a>
     <a href="https://beauty.hotpepper.jp/slnH000430610/" target="_blank" rel="noopener" aria-label="Reserve (opens in a new tab)">Reserve</a>
@@ -1238,6 +1237,36 @@ html:not(.js) .count[data-to="4.9"]{
   </div>
 </section>
 
+
+<!-- ============ スタイルギャラリー ============ -->
+<div class="style-gallery-teaser" id="style-gallery" role="region" aria-labelledby="style-gallery-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num" lang="en">STYLE GALLERY</p>
+      <h2 id="style-gallery-title">スタイルギャラリー</h2>
+      <span class="ornament" aria-hidden="true"></span>
+    </div>
+    <div class="style-preview-card">
+      <div class="style-preview-row">
+        <h3>艶髪</h3>
+        <div class="style-preview-pictures">
+          <img src="malily-style-gloss-DQ_W3aUks0L.webp" width="713" height="950" alt="丸みのある毛先と艶のある暗髪ロング" loading="lazy" decoding="async">
+          <img src="malily-style-gloss-DZa1uKmk7tT.webp" width="712" height="950" alt="艶のラインが見えるストレートロング" loading="lazy" decoding="async">
+          <img src="malily-c31cf45297-01-DfdDyNMEs3b.webp" width="675" height="900" alt="黒髪の艶が光を映すロングヘア" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="style-preview-row">
+        <h3>ハイトーン</h3>
+        <div class="style-preview-pictures">
+          <img src="malily-style-tone-DNoYS9yT0Wo.webp" width="712" height="950" alt="ピンクベージュの丸みボブ" loading="lazy" decoding="async">
+          <img src="malily-style-tone-DH9PG7dT1vR.webp" width="760" height="950" alt="ブルーのレイヤーヘア" loading="lazy" decoding="async">
+          <img src="malily-style-tone-DEJDCvPzjLE.webp" width="760" height="950" alt="鮮やかなオレンジのストレートヘア" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <p class="style-preview-action"><a class="style-gallery-cta" href="gallery.html">ギャラリーはこちら</a></p>
+    </div>
+  </div>
+</div>
 
 <!-- ============ 写真（ゆっくりと、髪をゆだねる時間） ============ -->
 <div class="photo-band salon-gallery-band" id="salon-gallery" aria-label="サロンの様子">
