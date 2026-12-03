@@ -110,7 +110,10 @@ body.menu-open .menu-btn span:nth-child(3){transform:translateY(-8.5px) rotate(-
   background-color:var(--ink);
   background-image:var(--herobg);
   background-size:cover;background-position:center;
-  display:grid;place-items:center;text-align:center;
+  display:grid;place-items:safe center center;text-align:center;
+  overflow-y:auto;overscroll-behavior:contain;
+  padding-block:calc(86px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-bottom));
+  scroll-padding-top:86px;
   opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;
 }
 /* ページ本体と同じ、暗い膜を重ねます */
@@ -141,6 +144,7 @@ body.menu-open .menu-btn span:nth-child(3){transform:translateY(-8.5px) rotate(-
 }
 body.menu-open .site-menu{opacity:1;visibility:visible;}
 body.menu-open{overflow:hidden;}
+body.menu-open #fixedCta.antique-dock{display:none;}
 .sm-inner{display:flex;flex-direction:column;gap:0;min-width:min(78vw,340px);}
 .sm-eyebrow{font-family:var(--util);font-size:.68rem;letter-spacing:.42em;color:var(--brass);margin-bottom:1.6rem;}
 .site-menu a{
@@ -149,8 +153,16 @@ body.menu-open{overflow:hidden;}
   border-bottom:1px solid rgba(176,137,76,.22);
   transition:color .3s ease,letter-spacing .3s ease;
 }
-.site-menu a:first-of-type{border-top:1px solid rgba(176,137,76,.22);}
+.site-menu .sm-inner > a:first-of-type{border-top:1px solid rgba(176,137,76,.22);}
 .site-menu a:hover{color:var(--brass-lt);letter-spacing:.26em;}
+.sm-footer{display:flex;justify-content:center;margin-top:1.25rem;}
+.site-menu .sm-instagram{
+  display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;
+  min-width:88px;padding:.25rem .65rem;border:0;
+  color:var(--brass-lt);font-family:var(--disp);font-size:.72rem;letter-spacing:.12em;
+}
+.sm-instagram svg{width:21px;height:21px;}
+.site-menu .sm-instagram:hover,.site-menu .sm-instagram:focus-visible{color:#fff4dc;letter-spacing:.12em;}
 /* 固定ヘッダーに見出しが隠れないように */
 section{scroll-margin-top:64px;}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;}
@@ -419,6 +431,10 @@ section:nth-of-type(3n){background-position:center bottom;}
 .tag{font-family:var(--util);font-size:.68rem;letter-spacing:.14em;color:#8A6A33;
   border:1px solid rgba(176,137,76,.55);padding:.2rem .7rem;}
 .plan h3{font-family:var(--jp);font-weight:600;font-size:1.02rem;line-height:1.8;letter-spacing:.06em;}
+.plan h3 .plan-service{display:inline-block;max-width:100%;letter-spacing:.025em;}
+.plan .care-options,.plan .bleach-detail{margin-top:.35rem;font-size:.9rem;line-height:1.7;color:var(--brass-lt);}
+.plan .care-options span{display:inline-block;}
+@media(max-width:430px){.plan{padding-inline:1.5rem;}}
 .price{display:flex;align-items:baseline;gap:.8rem;margin:1.1rem 0 1rem;flex-wrap:wrap;}
 .price .now{font-family:var(--disp);font-size:2.5rem;color:#241E20;letter-spacing:.01em;}
 .price .now span{font-size:.45em;margin-left:.15em;}
@@ -438,6 +454,7 @@ section:nth-of-type(3n){background-position:center bottom;}
 
 /* ---------- 実績の数字 ---------- */
 .stats{border-block:1px solid var(--line);}
+.salon-journey + .stats{padding-top:1.75rem;}
 .stats::before{background:linear-gradient(160deg,rgba(42,28,41,.72),rgba(16,13,20,.82));}
 .stat-grid{display:grid;gap:2.8rem;text-align:center;}
 .stat .n{font-family:var(--disp);font-size:clamp(2.8rem,9vw,4.4rem);line-height:1;color:var(--brass-lt);}
@@ -654,13 +671,18 @@ footer small{font-family:var(--util);font-size:.68rem;letter-spacing:.2em;opacit
 
 /* ---------- 画面が広いとき ---------- */
 @media(min-width:760px){
-  .plans{grid-template-columns:repeat(3,1fr);}
+  .plans{display:flex;flex-wrap:wrap;justify-content:center;}
+  .plans > .plan{display:flex;flex-direction:column;flex:0 1 calc((100% - 1.4rem) / 2);min-width:0;}
+  .plans > .plan .price{margin-top:auto;padding-top:1.1rem;}
   .pillars{grid-template-columns:repeat(3,1fr);gap:2rem;}
   .stat-grid{grid-template-columns:repeat(4,1fr);}
   .gallery{grid-template-columns:repeat(5,1fr);}
   .voices{grid-template-columns:repeat(2,1fr);}
   .access{grid-template-columns:1fr 1.25fr;gap:3rem;}
   .news li{grid-template-columns:9em 1fr;align-items:baseline;}
+}
+@media(min-width:1200px){
+  .plans > .plan{flex-basis:calc((100% - 2.8rem) / 3);}
 }
 @media(max-width:759px){
   /* スマホでは字間を少し詰めて、1文字だけ行が変わるのを防ぎます */
@@ -963,7 +985,7 @@ html:not(.js) .count[data-to="4.9"]{
 </header>
 
 <!-- ============ 三本線メニュー ============ -->
-<nav class="site-menu" id="siteMenu" aria-hidden="true">
+<nav class="site-menu" id="siteMenu" lang="en" aria-hidden="true">
   <div class="menu-gears" aria-hidden="true">
     <svg class="mg mg1" viewBox="0 0 240 240"><use href="#gdef1"/></svg>
     <svg class="mg mg2" viewBox="0 0 240 240"><use href="#gdef8"/></svg>
@@ -976,11 +998,17 @@ html:not(.js) .count[data-to="4.9"]{
   </div>
   <div class="sm-inner">
     <p class="sm-eyebrow">MENU</p>
-    <a class="hpb-booking" href="https://beauty.hotpepper.jp/slnH000430610/" target="_blank" rel="noopener" aria-label="ホットペッパービューティーで予約する（新しいタブ）"><svg class="dock-frame" viewBox="0 0 520 86" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="dock-outline" d="M23 3H227Q239 3 245 1H275Q281 3 293 3H497C497 14 506 18 517 18V68C506 68 497 73 497 83H23C23 73 14 68 3 68V18C14 18 23 14 23 3Z"/><path class="dock-inlay" d="M27 7H225M295 7H493Q496 19 512 22V64Q496 67 493 79H27Q24 67 8 64V22Q24 19 27 7M225 79H295"/></svg><svg class="dock-fleur" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path class="dock-crest-ground" d="M7 27Q18 27 23 17Q29 10 38 2Q47 10 53 17Q58 27 69 27Z"/><path d="M3 27C15 28 16 16 24 19C29 21 26 27 22 24M73 27C61 28 60 16 52 19C47 21 50 27 54 24M26 27Q38 32 50 27M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 22C34 17 29 19 32 23C34 25 37 23 38 22C39 23 42 25 44 23C47 19 42 17 38 22M34 26H42M38 5V2M36 4H40"/></svg><svg class="dock-corner dock-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V14C10 14 14 10 14 3H27M7 27V19C12 19 19 12 19 7H27M9 15C17 22 24 15 20 12C17 10 14 13 17 15"/></svg><svg class="dock-corner dock-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V14C10 14 14 10 14 3H27M7 27V19C12 19 19 12 19 7H27M9 15C17 22 24 15 20 12C17 10 14 13 17 15"/></svg><svg class="dock-corner dock-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V14C10 14 14 10 14 3H27M7 27V19C12 19 19 12 19 7H27M9 15C17 22 24 15 20 12C17 10 14 13 17 15"/></svg><svg class="dock-corner dock-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V14C10 14 14 10 14 3H27M7 27V19C12 19 19 12 19 7H27M9 15C17 22 24 15 20 12C17 10 14 13 17 15"/></svg><span class="antique-title">Hot Pepper Beauty</span><span class="antique-caption">空き状況・ご予約</span></a>
-    <a data-target="#first" role="button" tabindex="0">メニュー・料金</a>
-    <a data-target="#staff" role="button" tabindex="0">スタッフ紹介</a>
-    <a data-target="#faq" role="button" tabindex="0">よくある質問</a>
-    <a data-target="#access" role="button" tabindex="0">アクセス</a>
+    <a data-target="#first" role="button" tabindex="0">Menu</a>
+    <a data-target="#staff" role="button" tabindex="0">Staff</a>
+    <a data-target="#faq" role="button" tabindex="0">FAQ</a>
+    <a href="https://beauty.hotpepper.jp/slnH000430610/" target="_blank" rel="noopener" aria-label="Reserve (opens in a new tab)">Reserve</a>
+    <a data-target="#access" role="button" tabindex="0">Access</a>
+    <div class="sm-footer">
+      <a class="sm-instagram" href="https://www.instagram.com/soins_de_malily" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <span>Instagram</span>
+      </a>
+    </div>
   </div>
 </nav>
 
@@ -1228,7 +1256,7 @@ html:not(.js) .count[data-to="4.9"]{
       <p class="num" style="font-family:var(--util);font-size:.64rem;letter-spacing:.4em;color:var(--brass);text-align:center">FIRST VISIT GUIDE</p>
       <h2 class="first-visit-heading"><span>初めての方へ</span><span>ご予約から施術までの流れ</span></h2>
       <ol class="first-visit-points">
-        <li><span class="step-label">STEP 01</span><strong>初回メニューを選んでご予約</strong><span class="step-description">下記3つの初回メニューからお選びください。</span></li>
+        <li><span class="step-label">STEP 01</span><strong>初回メニューを選んでご予約</strong><span class="step-description">下記5つの初回メニューからお選びください。</span></li>
         <li><span class="step-label">STEP 02</span><strong>ご来店・髪の状態を確認</strong><span class="step-description">髪質・ダメージ・これまでの施術を伺います。</span></li>
         <li><span class="step-label">STEP 03</span><strong>髪に合わせた施術とケア</strong><span class="step-description">髪に合わせて施術し、ケアもご提案します。</span></li>
       </ol>
@@ -1251,8 +1279,8 @@ html:not(.js) .count[data-to="4.9"]{
 
     <div class="plans">
       <article class="plan reveal"><svg class="euro-corner euro-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="menu-flourish" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path d="M3 25C13 26 13 15 23 17C30 18 27 25 22 22M73 25C63 26 63 15 53 17C46 18 49 25 54 22M22 25Q38 33 54 25M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 21C34 17 29 19 32 22C34 24 37 22 38 21C39 22 42 24 44 22C47 19 42 17 38 21M34 25H42M38 5V2M36 4H40"/></svg>
-        <div class="tags"><span class="tag">カット</span><span class="tag">カラー</span><span class="tag">トリートメント</span></div>
-        <h3>カット ＋ 極艶METEOカラー ＋ 美髪プレミアムトリートメント</h3>
+        <div class="tags"><span class="tag">カット</span><span class="tag">カラー</span><span class="tag">TM</span></div>
+        <h3>カット ＋ 極艶METEOカラー <span class="plan-service">＋ 美髪プレミアムTM</span></h3>
         <div class="price">
           <span class="now">13,000<span>円</span></span>
           <span class="was">通常 20,000円</span>
@@ -1266,24 +1294,8 @@ html:not(.js) .count[data-to="4.9"]{
       </article>
 
       <article class="plan reveal"><svg class="euro-corner euro-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="menu-flourish" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path d="M3 25C13 26 13 15 23 17C30 18 27 25 22 22M73 25C63 26 63 15 53 17C46 18 49 25 54 22M22 25Q38 33 54 25M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 21C34 17 29 19 32 22C34 24 37 22 38 21C39 22 42 24 44 22C47 19 42 17 38 21M34 25H42M38 5V2M36 4H40"/></svg>
-        <div class="tags"><span class="tag">カット</span><span class="tag">トリートメント</span></div>
-        <h3>カット ＋ 炭酸頭浸浴 ＋ 美髪プレミアムトリートメント</h3>
-        <div class="price">
-          <span class="now">9,000<span>円</span></span>
-          <span class="was">通常 15,500円</span>
-          <span class="off">6,500円 おトク</span>
-        </div>
-        <ul class="perks">
-          <li>未体験の、頭のリラクゼーション</li>
-          <li>初回2大特典つき</li>
-          <li>次回以降に使える、合計3,500円分のプレミアムチケット</li>
-          <li>4週間分のホームケアつき</li>
-        </ul>
-      </article>
-
-      <article class="plan reveal"><svg class="euro-corner euro-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="menu-flourish" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path d="M3 25C13 26 13 15 23 17C30 18 27 25 22 22M73 25C63 26 63 15 53 17C46 18 49 25 54 22M22 25Q38 33 54 25M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 21C34 17 29 19 32 22C34 24 37 22 38 21C39 22 42 24 44 22C47 19 42 17 38 21M34 25H42M38 5V2M36 4H40"/></svg>
-        <div class="tags"><span class="tag">カラー</span><span class="tag">トリートメント</span></div>
-        <h3>極艶METEOカラー ＋ 美髪プレミアムトリートメント</h3>
+        <div class="tags"><span class="tag">カラー</span><span class="tag">TM</span></div>
+        <h3>極艶METEOカラー <span class="plan-service">＋ 美髪プレミアムTM</span></h3>
         <div class="price">
           <span class="now">10,000<span>円</span></span>
           <span class="was">通常 16,000円</span>
@@ -1295,8 +1307,56 @@ html:not(.js) .count[data-to="4.9"]{
           <li>4週間分のホームケアつき</li>
         </ul>
       </article>
+
+      <article class="plan reveal"><svg class="euro-corner euro-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="menu-flourish" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path d="M3 25C13 26 13 15 23 17C30 18 27 25 22 22M73 25C63 26 63 15 53 17C46 18 49 25 54 22M22 25Q38 33 54 25M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 21C34 17 29 19 32 22C34 24 37 22 38 21C39 22 42 24 44 22C47 19 42 17 38 21M34 25H42M38 5V2M36 4H40"/></svg>
+        <div class="tags"><span class="tag">カット</span><span class="tag">選べるケア</span><span class="tag">TM</span></div>
+        <h3>カット ＋ 選べるケア <span class="plan-service">＋ 美髪プレミアムTM</span></h3>
+        <p class="care-options"><span>ケアプロ超音波エステ</span> <span>または 炭酸頭浸浴</span></p>
+        <div class="price">
+          <span class="now">9,000<span>円</span></span>
+          <span class="was">通常 15,500円</span>
+          <span class="off">6,500円 おトク</span>
+        </div>
+        <ul class="perks">
+          <li>初回2大特典つき</li>
+          <li>次回以降に使える、合計3,500円分のプレミアムチケット</li>
+          <li>4週間分のホームケアつき</li>
+        </ul>
+      </article>
+
+      <article class="plan reveal"><svg class="euro-corner euro-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="menu-flourish" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path d="M3 25C13 26 13 15 23 17C30 18 27 25 22 22M73 25C63 26 63 15 53 17C46 18 49 25 54 22M22 25Q38 33 54 25M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 21C34 17 29 19 32 22C34 24 37 22 38 21C39 22 42 24 44 22C47 19 42 17 38 21M34 25H42M38 5V2M36 4H40"/></svg>
+        <div class="tags"><span class="tag">ブリーチ</span><span class="tag">カット</span><span class="tag">カラー</span><span class="tag">TM</span></div>
+        <h3>Wブリーチ <span class="plan-service">＋ 極艶METEOカラー</span><br><span class="plan-service">＋ カット ＋ 美髪プレミアムTM</span></h3>
+        <p class="bleach-detail">1回のケアブリーチ</p>
+        <div class="price">
+          <span class="now">20,000<span>円</span></span>
+          <span class="was">通常 27,000円</span>
+          <span class="off">7,000円 おトク</span>
+        </div>
+        <ul class="perks">
+          <li>初回2大特典つき</li>
+          <li>次回以降に使える、合計3,500円分のプレミアムチケット</li>
+          <li>4週間分のホームケアつき</li>
+        </ul>
+      </article>
+
+      <article class="plan reveal"><svg class="euro-corner euro-corner-tl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-tr" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-bl" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="euro-corner euro-corner-br" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3 27V23A20 20 0 0 1 23 3H27M7 27V24A17 17 0 0 1 24 7H27M11 16C17 9 26 13 21 18C17 22 13 17 16 15"/></svg><svg class="menu-flourish" viewBox="0 0 76 32" aria-hidden="true" focusable="false"><path d="M3 25C13 26 13 15 23 17C30 18 27 25 22 22M73 25C63 26 63 15 53 17C46 18 49 25 54 22M22 25Q38 33 54 25M38 25V8C31 14 35 19 38 18C41 19 45 14 38 8M38 21C34 17 29 19 32 22C34 24 37 22 38 21C39 22 42 24 44 22C47 19 42 17 38 21M34 25H42M38 5V2M36 4H40"/></svg>
+        <div class="tags"><span class="tag">ブリーチ</span><span class="tag">カット</span><span class="tag">カラー</span><span class="tag">TM</span></div>
+        <h3>ホワイトブリーチ <span class="plan-service">＋ 極艶METEOカラー</span> ＋ カット <span class="plan-service">＋ 美髪プレミアムTM</span></h3>
+        <p class="bleach-detail">2回のケアブリーチ</p>
+        <div class="price">
+          <span class="now">25,000<span>円</span></span>
+          <span class="was">通常 35,000円</span>
+          <span class="off">10,000円 おトク</span>
+        </div>
+        <ul class="perks">
+          <li>初回2大特典つき</li>
+          <li>次回以降に使える、合計3,500円分のプレミアムチケット</li>
+          <li>4週間分のホームケアつき</li>
+        </ul>
+      </article>
     </div>
-    <p class="note">表示はすべて税込価格です。</p>
+    <p class="note">ブリーチメニューは胸下ロング ＋2,000円<br>表示はすべて税込価格です。</p>
   </div>
 </section>
 
